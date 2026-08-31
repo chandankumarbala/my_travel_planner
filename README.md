@@ -64,3 +64,26 @@ multi_agent_ai/
 |-- tasks.py
 `-- uv.lock
 ```
+
+
+
+
+##### Un related
+`git clone https://github.com/infiniflow/ragflow.git`
+`update docker/.env  set DOC_ENGINE to opensearch`
+`cd ragflow/ragflow_deps`
+`uv run python3 download_deps.py`
+`docker build -f Dockerfile -t infiniflow/ragflow_deps .`
+`cd ..`
+`docker build -f Dockerfile_base -t infiniflow/ragflow-base:v2.1 .`
+`docker build -f Dockerfile -t infiniflow/ragflow:nightly .`
+`cd ragflow/docker`
+`docker-compose-macos.yml change >> platform: linux/amd64 to platform: linux/arm64`
+
+`check if docker/nginx/ragflow.conf has become a folder , if yes make it as docker/nginx/ragflow.conf , like defined in docker-compose-macos.yml line 21`
+
+`python3 -c "import nltk; nltk.download('punkt_tab')" && python -m nltk.downloader wordnet`
+
+`docker compose -f docker-compose-macos.yml up -d`
+
+`docker compose -f docker-compose-macos.yml down `
